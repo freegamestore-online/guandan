@@ -1,5 +1,5 @@
 import { type Card, cardById, power } from './cards';
-import { bombTier, type Combo, isBomb } from './combos';
+import { bombTier, type Combo, isBomb, readings } from './combos';
 import {
   type Action,
   handOf,
@@ -76,7 +76,9 @@ export function rankMoves(v: View): { move: Combo; score: number }[] {
     const after = planHand(rest, v.level, 3, 3).cost;
     const size = move.cards.length;
     const p = strength(move, v.level);
-    let score = now - after - 0.012 * p;
+    // With one set left afterwards, winning this trick wins the race: lead with strength.
+    const lastSet = !isBomb(move) && readings(rest, v.level).length > 0;
+    let score = lastSet ? now - 1 + 0.04 * p : now - after - 0.012 * p;
     if (leading) {
       score += 0.02 * size;
       // Do not lead what a player about to go out can finish on.
