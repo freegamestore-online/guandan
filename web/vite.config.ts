@@ -13,18 +13,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com/,
-            handler: 'CacheFirst',
-            options: { cacheName: 'font-styles', cacheableResponse: { statuses: [0, 200] } },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com/,
-            handler: 'CacheFirst',
-            options: { cacheName: 'font-files', cacheableResponse: { statuses: [0, 200] } },
-          },
-        ],
+        // Fonts are left to the browser: fetched by the service worker, they failed to load on the live page.
       },
       manifest: {
         id: '/',
