@@ -45,7 +45,9 @@ export function tableLayout(w: number, h: number, stacks: readonly number[]): Ta
   // The least the table needs for names and three or four plays.
   const minFelt = wide ? 100 : 2 * CHIP_H + 3 * 38 + 18;
   const budget = Math.max(80, h - ACTIONS_H - minFelt - 6);
-  const widest = clamp(Math.min(w, h) * 0.105, 42, 80);
+  // Upright screens have height to spare, so cards there are larger.
+  const upright = h > w;
+  const widest = clamp(Math.min(w, h) * (upright ? 0.13 : 0.105), 42, upright ? 100 : 80);
   const n = Math.max(1, stacks.length);
 
   let best: { rows: number; per: number; cw: number; ch: number; strip: number; pitch: number } = {
@@ -73,7 +75,7 @@ export function tableLayout(w: number, h: number, stacks: readonly number[]): Ta
       ch = (room - strip * covered) / rows;
       cw = Math.min(cw, ch / 1.05);
     }
-    strip = Math.min(strip, ch * 0.42, 30);
+    strip = Math.min(strip, ch * 0.42, upright ? 38 : 30);
     // Compare what a finger can hit, not the drawn size.
     if (ch > 0 && Math.min(cw, pitch) > Math.min(best.cw, best.pitch) + 1) {
       best = { rows, per, cw, ch, strip, pitch };
@@ -110,7 +112,7 @@ export function tableLayout(w: number, h: number, stacks: readonly number[]): Ta
   if (wide) {
     const half = feltH / 2;
     const partnerInline = half < CHIP_H + 52;
-    const ph = clamp(half - (partnerInline ? 0 : CHIP_H) - 12, 36, 104);
+    const ph = clamp(half - (partnerInline ? 0 : CHIP_H) - 12, 36, 150);
     const side = w * 0.32;
     const tight = feltH < 190;
     // With room to spare, the side players sit in from the edge and halfway down.
@@ -128,7 +130,7 @@ export function tableLayout(w: number, h: number, stacks: readonly number[]): Ta
       right: { x: w - side + 4, y: top, w: side - inset - 4, h: feltH - top },
     };
   }
-  const ph = clamp((feltH - 2 * CHIP_H - 18) / 3, 34, 92);
+  const ph = clamp((feltH - 2 * CHIP_H - 18) / 3, 34, Math.max(92, Math.min(w * 0.3, 140)));
   const extra = Math.max(0, feltH - 2 * CHIP_H - 18 - 3 * ph) / 3;
   const rowH = CHIP_H + ph + 6 + extra;
   return {
@@ -137,7 +139,8 @@ export function tableLayout(w: number, h: number, stacks: readonly number[]): Ta
     ph,
     partnerInline: false,
     tight: false,
-    partner: { x: PAD, y: 0, w: w - 2 * PAD, h: rowH },
+    // The wild card and the levels sit either side of the partner.
+    partner: { x: 66, y: 0, w: w - 132, h: rowH },
     left: { x: PAD, y: rowH, w: w / 2 - PAD - 4, h: rowH },
     right: { x: w / 2 + 4, y: rowH, w: w / 2 - PAD - 4, h: rowH },
     me: { x: PAD, y: 2 * rowH, w: w - 2 * PAD, h: feltH - 2 * rowH },
