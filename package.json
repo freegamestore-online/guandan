@@ -1,0 +1,23 @@
+{
+  "name": "APPNAME",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "scripts": {
+    "dev": "pnpm --filter @APPNAME/web dev",
+    "build": "pnpm --filter @APPNAME/web build",
+    "preview": "pnpm --filter @APPNAME/web preview",
+    "test:browser": "playwright test",
+    "typecheck": "pnpm --filter @APPNAME/web exec tsc -b"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0"
+  }
+}
