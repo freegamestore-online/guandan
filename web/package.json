@@ -1,5 +1,5 @@
 {
-  "name": "@APPNAME/web",
+  "name": "@guandan/web",
   "private": true,
   "type": "module",
   "scripts": {

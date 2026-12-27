@@ -1,5 +1,5 @@
 {
-  "name": "APPNAME",
+  "name": "guandan",
   "private": true,
   "packageManager": "pnpm@10.30.3",
   "engines": {
@@ -11,11 +11,11 @@
     ]
   },
   "scripts": {
-    "dev": "pnpm --filter @APPNAME/web dev",
-    "build": "pnpm --filter @APPNAME/web build",
-    "preview": "pnpm --filter @APPNAME/web preview",
+    "dev": "pnpm --filter @guandan/web dev",
+    "build": "pnpm --filter @guandan/web build",
+    "preview": "pnpm --filter @guandan/web preview",
     "test:browser": "playwright test",
-    "typecheck": "pnpm --filter @APPNAME/web exec tsc -b"
+    "typecheck": "pnpm --filter @guandan/web exec tsc -b"
   },
   "devDependencies": {
     "@playwright/test": "1.64.0"

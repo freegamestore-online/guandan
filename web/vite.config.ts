@@ -35,9 +35,9 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: "APPNAME",
-        short_name: "APPNAME",
-        description: "APPNAME — free forever",
+        name: "Guandan 掼蛋",
+        short_name: "Guandan 掼蛋",
+        description: "Guandan 掼蛋 — free forever",
         start_url: "/",
         display: "standalone",
         background_color: "#ffffff",
