@@ -1,6 +1,7 @@
 {
   "name": "guandan",
   "private": true,
+  "license": "MIT",
   "packageManager": "pnpm@10.30.3",
   "engines": {
     "node": ">=22"
@@ -14,6 +15,7 @@
     "dev": "pnpm --filter @guandan/web dev",
     "build": "pnpm --filter @guandan/web build",
     "preview": "pnpm --filter @guandan/web preview",
+    "test": "pnpm --filter @guandan/web test",
     "test:browser": "playwright test",
     "typecheck": "pnpm --filter @guandan/web exec tsc -b"
   },

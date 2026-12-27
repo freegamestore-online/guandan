@@ -1,47 +1,29 @@
 # Guandan 掼蛋
 
-## Platform: FreeGameStore
-- Hosted on Cloudflare R2 (static SPA, served by host Worker)
-- ONE environment only (production). No dev/staging. Fix forward, no rollbacks.
-- Push to `main` auto-deploys to production via R2
-- Domain: Guandan 掼蛋.freegamestore.online
+Four-player partnership card game: one person, a computer partner opposite and two computer opponents.
 
-## Tech Stack
-- TypeScript, React 19, Vite 8, Tailwind CSS 4.1, pnpm
-- No backend (standalone app) — all data in localStorage
-- Must work offline (PWA)
+Platform guide: https://raw.githubusercontent.com/freegamestore-online/platform/main/sites/freegamestore/SKILLS.md
 
-## Brand Guidelines
-- Fonts: Manrope (body) + Fraunces (display)
-- Follow CSS variables in index.css for colors
-- GameShell fills the viewport, with the shared GameTopbar above the game area
-- Dark mode via prefers-color-scheme (no toggle)
-- Border radius: 1.25rem cards, 0.75rem buttons
+## Where things are
 
-## Development
-- `pnpm dev` — start dev server
-- `pnpm build` — production build
-- `pnpm typecheck` — verify types
+- `web/src/game/`: the game as pure functions, with no screen code. `match.ts` is the state machine and `act(state, action)` is the only way to change it. It does not know which seats are people, so online seats can send the same actions.
+- `web/src/game/combos.ts`: what counts as a play and what beats what. `moves.ts` lists plays, `plan.ts` sorts a hand into sets, `bot.ts` is the computer player.
+- `web/src/ui/layout.ts`: every position on the table, from width and height. `layout.test.ts` checks it at each screen size.
+- `web/src/App.tsx`: runs the computer seats and saves to localStorage.
 
-## Rules
-- No analytics, no tracking, no cookies
-- All user data in localStorage only
-- App must work offline after first load
-- Do not add platform attribution bars to the game frame.
-- MIT license
+## Choices where Guandan is played in different ways
 
-## Platform Docs & Publishing
-- **Full AI guide:** https://freegamestore.online/skills.md
-- **Store registry:** ~/dev/fgs/infra/freegamestore/registry.json (add game here to list on store)
-- **Store site:** ~/dev/fgs/infra/freegamestore/ (auto-deploys on push)
-- **Deploy:** Push to main auto-deploys via GitHub Actions. No manual steps needed.
-- **DNS/domains:** See SKILLS.md for CF API commands
+- Steps up are 3, 2 or 1 levels.
+- Three misses at ace send a side back to 2.
+- A card given back after tribute is 10 or lower and not a level card.
+- A straight flush ranks between five and six of a kind.
 
 ## Styling
-- Tailwind 4 on tokens (ADR-001): `bg-panel`, `bg-paper`, `text-ink`, `text-muted`, `border-line`, `text-accent`, `text-danger`.
-- `index.css` holds tokens, `@source`, `@theme inline` and base rules only. No feature classes.
-- No inline `style={{}}` unless the value is computed at runtime; comment it `dynamic`.
-- Floating UI (menus, dialogs, results) uses an opaque surface: `bg-panel`.
-- Never inject CSS from JS. Canvas/WebGL drawing is exempt.
-- `--bg` stays only for the brand-tokens check. Don't use `--surface`, `--border`, `--glass`, `--dock`, `--error`.
-- `pnpm build` runs `scripts/check-styling.mjs` and fails on a regression.
+
+- Tailwind 4 on tokens. `web/src/index.css` holds the tokens, `@source`, `@theme inline` and base rules.
+- No inline `style={{}}` unless the value is worked out at runtime, with a `Dynamic` comment above it. `pnpm build` checks this.
+- `web/scripts/icons.mjs` draws the app icons before each build.
+
+## Commands
+
+`pnpm install`, then `pnpm dev`, `pnpm test`, `pnpm build`. Pushing to `main` puts the game live.

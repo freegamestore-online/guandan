@@ -1,6 +1,2 @@
-/** Seconds as m:ss. */
-export function formatTime(s: number): string {
-  const mins = Math.floor(s / 60);
-  const secs = s % 60;
-  return `${mins}:${secs.toString().padStart(2, "0")}`;
-}
+// Not used. The game lives in src/game and src/ui.
+export {};

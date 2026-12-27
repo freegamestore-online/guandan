@@ -1,10 +1,7 @@
-import { describe, expect, it } from "vitest";
-import { formatTime } from "./format";
+import { expect, it } from 'vitest';
+import { DECK } from '../game/cards';
 
-describe("formatTime", () => {
-  it("formats seconds as m:ss", () => {
-    expect(formatTime(0)).toBe("0:00");
-    expect(formatTime(65)).toBe("1:05");
-    expect(formatTime(600)).toBe("10:00");
-  });
+it('deals from two full decks', () => {
+  expect(DECK).toHaveLength(108);
+  expect(new Set(DECK.map((c) => c.id)).size).toBe(108);
 });
