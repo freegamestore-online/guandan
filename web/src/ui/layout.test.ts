@@ -68,6 +68,8 @@ describe('table layout', () => {
             for (const b of parts.slice(i + 1)) expect(apart(a, b)).toBe(true);
           });
           expect(l.ph + (w >= 520 ? 28 : 32)).toBeLessThanOrEqual(Math.max(l.left.h, l.me.h) + 0.01);
+          // On narrow screens your own cards sit under a line of text, which they must not cover.
+          if (w < 520) expect(l.ph + 32).toBeLessThanOrEqual(l.me.h + 0.01);
           expect(l.ph).toBeGreaterThanOrEqual(34);
           stacks.forEach((n, c) => {
             const at = l.columns[c];

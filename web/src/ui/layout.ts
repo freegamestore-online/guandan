@@ -43,7 +43,7 @@ const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.m
 export function tableLayout(w: number, h: number, stacks: readonly number[]): TableLayout {
   const wide = w >= 520;
   // The least the table needs for names and three or four plays.
-  const minFelt = wide ? 100 : 2 * CHIP_H + 3 * 38 + 18;
+  const minFelt = wide ? 100 : 3 * CHIP_H + 3 * 34 + 18;
   const budget = Math.max(80, h - ACTIONS_H - minFelt - 6);
   // Upright screens have height to spare, so cards there are larger.
   const upright = h > w;
@@ -130,8 +130,9 @@ export function tableLayout(w: number, h: number, stacks: readonly number[]): Ta
       right: { x: w - side + 4, y: top, w: side - inset - 4, h: feltH - top },
     };
   }
-  const ph = clamp((feltH - 2 * CHIP_H - 18) / 3, 34, Math.max(92, Math.min(w * 0.3, 140)));
-  const extra = Math.max(0, feltH - 2 * CHIP_H - 18 - 3 * ph) / 3;
+  // Three rows of cards, each under a name or the line that says what to do.
+  const ph = clamp((feltH - 3 * CHIP_H - 18) / 3, 34, Math.max(92, Math.min(w * 0.3, 140)));
+  const extra = Math.max(0, feltH - 3 * CHIP_H - 18 - 3 * ph) / 3;
   const rowH = CHIP_H + ph + 6 + extra;
   return {
     ...base,
